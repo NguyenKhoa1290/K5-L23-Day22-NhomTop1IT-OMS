@@ -13,7 +13,7 @@
 
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
-| 1 | [Họ tên A] | MAHV01 | A: OMS w01–w05; pose w01, w03, w04, w05 |
+| 1 | Bùi Văn Thắng | 2A202603150 | A: OMS Job #58, wa01–wa05; Pose Job #62, wa01, wa03, wa04, wa05; báo cáo cá nhân |
 | 2 | [Họ tên B] | MAHV02 | B: OMS w06–w10; pose w08, w09, w13, w20 |
 | 3 | [Họ tên C] | MAHV03 | C: Sửa OMS w11–w20 từ prelabel |
 | 4 | [Họ tên D] | MAHV04 | D: OMS độc lập w08, w11, w13, w15, w17; pose độc lập w08, w13, w20 |
@@ -21,7 +21,7 @@
 
 ## Hướng dẫn điền mã học viên
 
-- MAHV01–MAHV04 là chỗ điền, chưa phải mã thật. Thay bằng mã học viên/MSSV chính thức.
+- MAHV02–MAHV04 là chỗ điền, chưa phải mã thật. Thay bằng mã học viên/MSSV chính thức.
 - Giữ tiêu đề `## Thành viên`, cột `MSSV` và bốn cột bảng để checker đọc được.
 - Đổi tên tệp cá nhân thành `<MaHocVien>_<HoTenKhongDau>.md`, cập nhật mã bên trong và các liên kết. Mỗi mã đúng một báo cáo; không giữ bản dùng mã tạm sau khi đổi.
 - Phân công là dự kiến theo đề, cần cập nhật theo việc thực tế.
@@ -29,7 +29,7 @@
 
 ## Báo cáo cá nhân
 
-- A: [MAHV01_HoTen01.md](report/team/MAHV01_HoTen01.md)
+- A: [2A202603150_BuiVanThang.md](report/team/2A202603150_BuiVanThang.md)
 - B: [MAHV02_HoTen02.md](report/team/MAHV02_HoTen02.md)
 - C: [MAHV03_HoTen03.md](report/team/MAHV03_HoTen03.md)
 - D: [MAHV04_HoTen04.md](report/team/MAHV04_HoTen04.md)

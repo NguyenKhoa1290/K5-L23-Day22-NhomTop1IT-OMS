@@ -11,7 +11,7 @@ Bản tổng hợp kết quả hiện có ngày 08/12/2026. Hồ sơ dùng để
 - Level chính thức và hạn nộp: chưa được cung cấp; lấy theo LMS.
 - Bộ dữ liệu: `class-a-student.zip`, ca sáng/class-a; 20 ảnh `d22_wa01.jpg`–`d22_wa20.jpg`.
 - Reviewer, thành viên thứ 5 và người phụ trách tổng hợp: **Nguyễn Đăng Khoa — MSV 2A202603168**.
-- Họ tên và MSV của thành viên A–D, người giữ vai trò trưởng nhóm: chưa được cung cấp; cập nhật tại [TEAM.md](../../TEAM.md).
+- Thành viên A: **Bùi Văn Thắng — 2A202603150**. Họ tên và MSV của B–D còn chờ bổ sung tại [TEAM.md](../../TEAM.md).
 - Commit/tag nộp cuối: chưa xác nhận. Tag yêu cầu theo đề: `day22-submission`.
 
 ### Nguồn và cài đặt dữ liệu
@@ -113,19 +113,19 @@ Nguyễn Đăng Khoa phụ trách điều phối các phần còn lại:
 3. Kiểm/chỉnh độ ôm box wa20, kiểm lại occluded.
 4. Bổ sung căn cứ scope wa09 và biên bản đối chiếu với D.
 5. Sau sửa, export lại after, chạy normalize/check/compare, strip-metadata và verify-submission; cập nhật QC và review log theo kết quả mới.
-6. Thu thập họ tên/MSV và báo cáo thật của A–D; bổ sung Level, hạn LMS, commit/tag cuối.
+6. Thu thập họ tên/MSV và báo cáo thật của B–D; bổ sung Level, hạn LMS, commit/tag cuối. A đã bổ sung danh tính và báo cáo cá nhân.
 
 Chưa có thời hạn nội bộ do nhóm công bố. Không tự đề xuất Release khi các mục này chưa được kiểm lại. C1/C3/C4/C5 và C2 theo gold do Coach đánh giá theo [RUBRIC.md](../../RUBRIC.md).
 
 ### Tình trạng bàn giao
 
-Đã có bốn XML, hai CSV QC và manifest; số ảnh/kích thước được đối chiếu; metadata đã bỏ. Phiếu QC và review log đã qua kiểm định dạng bằng hàm kiểm của dự án. Chưa xác nhận verify-submission đạt, tag cuối đã push, fork public hoặc mọi thành viên đã nộp LMS. Bốn báo cáo A–D hiện vẫn là khuôn cần thành viên hoàn thiện.
+Đã có bốn XML, hai CSV QC và manifest; số ảnh/kích thước được đối chiếu; metadata đã bỏ. Phiếu QC và review log đã qua kiểm định dạng bằng hàm kiểm của dự án. Chưa xác nhận verify-submission đạt, tag cuối đã push, fork public hoặc mọi thành viên đã nộp LMS. A đã bổ sung báo cáo cá nhân; ba báo cáo B–D hiện vẫn là khuôn cần thành viên hoàn thiện.
 
 ## Phân công và lệnh chạy lại
 
 ### Phân công
 
-- A: OMS wa01–wa05; Pose wa01, wa03, wa04, wa05. Danh tính và đóng góp chi tiết chờ bổ sung trong báo cáo cá nhân.
+- A: **Bùi Văn Thắng — 2A202603150**; OMS Job #58 trên wa01–wa05, Pose Job #62 trên wa01, wa03, wa04, wa05. Có 8 box (6 person, 2 child_seat) và 5 skeleton trong XML hiện tại. [Báo cáo cá nhân](2A202603150_BuiVanThang.md) ghi đóng góp và các mục còn cần cập nhật theo review.
 - B: OMS wa06–wa10; Pose wa08, wa09, wa13, wa20. Danh tính và đóng góp chi tiết chờ bổ sung.
 - C: sửa OMS wa11–wa20 từ prelabel. Danh tính và đóng góp chi tiết chờ bổ sung.
 - D: gán độc lập OMS wa08, wa11, wa13, wa15, wa17; Pose wa08, wa13, wa20. Danh tính và biên bản đối chiếu chờ bổ sung.
