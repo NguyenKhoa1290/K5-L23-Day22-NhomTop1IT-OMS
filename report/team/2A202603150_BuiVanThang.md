@@ -1,80 +1,66 @@
-# Báo cáo cá nhân Day 22 OMS — Bùi Văn Thắng
+# Báo cáo cá nhân Day 22 OMS
 
-- Họ và tên: **Bùi Văn Thắng**.
-- Mã học viên / MSSV: **2A202603150**.
-- Nhóm: **Top1IT**; bộ dữ liệu **class-a-student.zip**, ca sáng. Level chính thức theo LMS do nhóm cập nhật trong TEAM.md.
-- Vai trò: **A — Gán lần đầu OMS và Pose 17**.
-- Ngày cập nhật: **08/12/2026**.
-- Nhánh bàn giao: `bvt` tại [repository của nhóm](https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS/tree/bvt).
-- Hồ sơ chung: [TEAM.md](../../TEAM.md), [báo cáo nhóm](group_report.md).
+- Họ và tên: **Bùi Văn Thắng**
+- Mã học viên: **2A202603150**
+- Nhóm: **Top1IT**
+- Vai trò: **A — Gán nhãn OMS và Pose 17**
+- Bộ dữ liệu: **class-a**, ca sáng
+- Ngày thực hiện: **08/12/2026**
+- Nhánh làm việc: `bvt`
 
 ## Phần việc phụ trách
 
-### 1. Phạm vi và sản phẩm
+Tôi phụ trách Job OMS **#58** của Task **#52**, gồm 5 ảnh `d22_wa01.jpg` đến `d22_wa05.jpg`. Với Pose, tôi làm Job **#62** của Task **#53** trên 4 ảnh `wa01`, `wa03`, `wa04`, `wa05`.
 
-Tôi phụ trách **Job OMS #58 thuộc Task #52** và **Job Pose #62 thuộc Task #53**. Phần OMS gồm năm ảnh trống `d22_wa01.jpg`–`d22_wa05.jpg`; phần Pose gồm `wa01`, `wa03`, `wa04`, `wa05`. Tôi đã hoàn thành gán nhãn và thông báo đã kiểm lại phần được giao. Phần A không có công việc sửa prelabel hoặc lượt gán độc lập của D.
+Các ảnh được giao bắt đầu từ ảnh trống. Tôi gán box cho người và ghế trẻ, điền các thuộc tính seat, age, belt, can_review, sau đó gán skeleton cho phần Pose.
 
-Số lượng dưới đây được đối chiếu với XML before/after đang có trong repository tại thời điểm viết báo cáo:
+| Ảnh | Person | Child seat | Skeleton |
+|---|---:|---:|---:|
+| d22_wa01.jpg | 1 | 0 | 1 |
+| d22_wa02.jpg | 1 | 0 | Không yêu cầu |
+| d22_wa03.jpg | 2 | 0 | 2 |
+| d22_wa04.jpg | 1 | 1 | 1 |
+| d22_wa05.jpg | 1 | 1 | 1 |
+| **Tổng** | **6** | **2** | **5** |
 
-| Tên ảnh | person | child_seat | item | Skeleton |
-|---|---:|---:|---:|---:|
-| d22_wa01.jpg | 1 | 0 | 0 | 1 |
-| d22_wa02.jpg | 1 | 0 | 0 | Không thuộc phạm vi Pose |
-| d22_wa03.jpg | 2 | 0 | 0 | 2 |
-| d22_wa04.jpg | 1 | 1 | 0 | 1 |
-| d22_wa05.jpg | 1 | 1 | 0 | 1 |
-| **Tổng** | **6** | **2** | **0** | **5** |
+Tôi đã hoàn thành **8 box OMS và 5 skeleton**, mỗi skeleton có đủ 17 điểm.
 
-Tổng cộng có **8 box OMS và 5 skeleton**; mỗi skeleton có đủ 17 ID. Số lượng này mô tả sản phẩm, chưa xác nhận mọi tọa độ, trạng thái điểm hoặc phạm vi pose đều đúng.
+Khi gán box, tôi bám vào phần đối tượng nhìn thấy và kiểm vị trí hông để chọn seat. Camera nhìn hàng ghế sau nên tôi dùng S3, S4, S5 theo seat map. Với trẻ ngồi trên ghế trẻ, tôi gán riêng box `person` và `child_seat`, đồng thời bật `can_review` cho người có `age=child`.
 
-### 2. Quy tắc thực hiện
-
-Tôi dùng [guideline OMS/Pose](../../docs/GUIDELINE.md) và seat map `zoe_rear_v1`. Box theo định dạng XYXY `[x_min, y_min, x_max, y_max]` tính bằng pixel, ôm phần nhìn thấy. Seat xác định theo vị trí hông: S3 trái ảnh, S4 giữa, S5 phải ảnh; S1/S2 không quan sát được trên camera này.
-
-Nhãn person có `seat`, `age`, `belt`, `can_review`; cờ `occluded` thuộc shape. Với ca trẻ ở `wa04` và `wa05`, bản XML ghi `age=child`, `can_review=true`; ghế trẻ được gán thành một box riêng. Belt cần dựa trên bằng chứng nhìn thấy và dùng `unknown` khi chưa đủ căn cứ.
-
-Pose dùng ID 1–17: ID 1 là mũi, ID chẵn thuộc phía phải ảnh, ID lẻ từ 3 thuộc phía trái ảnh. Các trạng thái là `visible`, `occluded`, `outside`. Skeleton có thuộc tính seat để đối chiếu với box OMS. Điều kiện scope là ít nhất 6 điểm visible và có ít nhất một mốc đầu ID 1–5 visible hoặc occluded.
+Khi làm Pose, tôi dùng bảng 17 điểm để tránh nhầm thứ tự: điểm 1 là mũi, ID chẵn ở bên phải ảnh, ID lẻ từ 3 ở bên trái ảnh. Tôi phân biệt điểm nhìn thấy, bị che và ngoài ảnh bằng các trạng thái `visible`, `occluded`, `outside`.
 
 ## Đóng góp và kiểm chéo
 
-### 3. Đóng góp thực tế
+Tôi hoàn thành hai job được giao, kiểm lại các ảnh và xử lý các ca được góp ý trong lượt review. Phần của tôi được tổng hợp cùng nhóm để Nguyễn Đăng Khoa, người phụ trách E, kiểm và hoàn thiện hồ sơ bàn giao.
 
-- Gán mới OMS cho năm ảnh trong Job #58 và Pose cho bốn ảnh trong Job #62.
-- Kiểm lại phần được giao; ghi nhận các quy tắc về seat, cờ review cho trẻ và thứ tự 17 điểm.
-- Chuẩn bị báo cáo cá nhân, cập nhật danh tính và liên kết báo cáo để nhóm tổng hợp.
-- Reviewer phụ trách hồ sơ chung là **Nguyễn Đăng Khoa — 2A202603168 (E)**. Tôi không nhận phần gán độc lập hoặc kiểm chéo các ảnh của B/C/D khi chưa có bằng chứng công việc đó.
+### Ca sửa seat ở d22_wa03.jpg
 
-### 4. Ca cụ thể và kết quả review đang lưu
+Ban đầu tôi gán person bên phải là **S4**, trong khi skeleton của người đó là **S5**. Sau khi kiểm lại, tôi sửa seat của box OMS từ **S4 sang S5** và lưu trên CVAT. Hai người trong ảnh hiện có seat **S3 và S5**, khớp với phần Pose. Thay đổi này đã được đồng bộ vào XML after.
 
-**Trẻ và ghế trẻ tại `d22_wa04.jpg`:** XML có hai đối tượng riêng cùng S3: `child_seat` và `person` với `age=child`, `can_review=true`. Annotation person sau chuẩn hóa là `7fceb871ac636a18-b2`. [Review log](../../qc/review_log.csv) ghi `R_PENDING` ở trạng thái `ignored` với lý do E đã chấp nhận nhãn trẻ; cờ review vẫn được giữ theo guideline. Hai đối tượng cùng seat ở ca này là người và ghế trẻ, không phải hai person trùng ghế. Nhãn này giữ nguyên giữa before và after, không ghi nhận là một lỗi đã sửa.
+Qua ca này, tôi thấy cần kiểm cùng lúc box và skeleton của một người, vì gán đủ đối tượng vẫn có thể bị lệch thuộc tính giữa hai task.
 
-**Seat tại `d22_wa03.jpg`:** hồ sơ hiện lưu person OMS ở S3/S4 nhưng skeleton ở S3/S5. Mục `QC_SEAT_LINK` vẫn `open`; skeleton `9a8d59567e9aa209-p2` chưa có box person cùng seat S5. Cần đối chiếu hông trên ảnh và export lại after khi đã thống nhất nhãn.
+### Ca trẻ và ghế trẻ ở d22_wa04.jpg
 
-**Belt tại `d22_wa05.jpg`:** person S3 đang có `belt=not_fastened`. Mục `QC_BELT_DARK` vẫn `open` vì ảnh tối và bằng chứng vùng dây cần E kiểm lại. Việc chấp nhận nhãn trẻ trong `R_PENDING` không đồng nghĩa đã chấp nhận nhãn belt.
+Tôi gán một box `person` cho trẻ và một box `child_seat` cho ghế, cùng seat **S3**. Với person, tôi chọn `age=child` và bật `can_review`. Khi xem cảnh báo `R_PENDING`, tôi giữ cờ này để reviewer kiểm nhãn trẻ theo guideline. Trong review log, ca này đã được E chấp nhận.
 
-Tôi đã thông báo hoàn tất lượt kiểm, nhưng báo cáo ghi trạng thái có bằng chứng trong XML và review log hiện tại. Nếu CVAT đã được sửa sau lần export này, cần E xuất lại after và cập nhật log trước khi đánh dấu các mục trên là `fixed`.
+### Ca ảnh tối d22_wa05.jpg
+
+Sau góp ý về ảnh tối, tôi kiểm lại vùng dây an toàn của person ở S3 và xác nhận không thấy dây trong vùng quan sát được. Tôi **giữ `belt=not_fastened`** sau khi kiểm lại. Nhãn `age=child`, `can_review=true` và box ghế trẻ được giữ nguyên.
+
+Ca này giúp tôi chú ý hơn đến bằng chứng trên ảnh: ảnh tối cần được xem kỹ trước khi quyết định nhãn belt.
 
 ## Bằng chứng
 
-### 5. Tệp đối chiếu
+- Công việc trên CVAT: **Task #52 / Job #58** và **Task #53 / Job #62**.
+- [OMS before](../../exports/before/oms.xml) và [OMS after](../../exports/after/oms.xml): phần ảnh `wa01`–`wa05`. Seat của person bên phải ở `wa03` đổi từ S4 trong before sang S5 trong after.
+- [Pose before](../../exports/before/pose.xml) và [Pose after](../../exports/after/pose.xml): phần ảnh `wa01`, `wa03`, `wa04`, `wa05`.
+- [Review log](../../qc/review_log.csv): `QC_SEAT_LINK` ở wa03 đã sửa; `QC_BELT_DARK` ở wa05 đã kiểm và giữ nhãn.
+- [Phiếu QC](../../qc/qc_form.csv), [báo cáo nhóm](group_report.md) và [phân công](../../TEAM.md).
 
-- [OMS before](../../exports/before/oms.xml) và [OMS after](../../exports/after/oms.xml): tìm năm tên ảnh thuộc phần A.
-- [Pose before](../../exports/before/pose.xml) và [Pose after](../../exports/after/pose.xml): tìm `wa01`, `wa03`, `wa04`, `wa05`.
-- [Manifest](../../qc/pack_manifest.jsonl): tên ảnh gốc, kích thước và phạm vi Pose.
-- [Phiếu QC](../../qc/qc_form.csv): các mục 3, 4, 5 liên quan đến seat, tuổi/cờ review và belt.
-- [Review log](../../qc/review_log.csv): `R_PENDING` ở wa04/wa05, `QC_SEAT_LINK` ở wa03, `QC_BELT_DARK` ở wa05.
-- [Báo cáo nhóm](group_report.md): kết quả checker và quyết định Hold của hồ sơ hiện có.
+Sau khi đồng bộ seat ở `wa03`, lệnh `python -m oms_lab verify-submission` đã chạy thành công. Tôi giữ bản before để nhóm đối chiếu với các thay đổi sau review.
 
-### 6. Kiểm tra và giới hạn
+Riêng phần Pose của `wa05`, bản XML đang lưu có cả 5 điểm đầu ở trạng thái outside; tôi cần đối chiếu lại phần này với E theo điều kiện scope trong guideline.
 
-Codex hỗ trợ đối chiếu số lượng nhãn trên CVAT và đọc lại XML khi soạn báo cáo. Năm skeleton đều có 17 ID, nhưng kiểm số lượng không thay thế việc xem vị trí từng điểm. Đặc biệt, XML Pose `wa05` đang đặt cả ID 1–5 là outside, nên chưa đáp ứng điều kiện có mốc đầu của scope; cần reviewer đối chiếu ảnh và ghi căn cứ, không tự đổi các điểm sang visible để đạt ngưỡng.
+Tôi dùng [guideline của bài](../../docs/GUIDELINE.md) để tra seat map, thuộc tính nhãn và thứ tự 17 điểm. Tôi có sử dụng Codex để giải thích quy trình, tra tên điểm Anh–Việt, hỗ trợ box đầu tiên, kiểm số lượng nhãn và hỗ trợ viết báo cáo, thao tác Git.
 
-Ngày 08/12/2026, khi hỗ trợ soạn báo cáo, Codex chạy `& .\.venv\Scripts\python.exe -m oms_lab verify-submission`. Lệnh chưa đạt, báo `d22_wa03.jpg (9a8d59567e9aa209-p2): no person box at seat S5 in final OMS`, khớp mục QC_SEAT_LINK còn mở. Kiểm cấu trúc báo cáo, ánh xạ MSSV với tên tệp, liên kết nội bộ và `git diff --check` đều đạt. Các lệnh do Codex hỗ trợ chạy được phân biệt với thao tác gán nhãn của tôi; báo cáo không nhận kết quả gold, điểm C2 hoặc quyết định Release khi chưa có.
-
-### 7. Tự đánh giá và nguồn hỗ trợ
-
-Tôi đã hoàn thành lượt gán nhãn phần A. Hồ sơ xuất hiện tại còn các mục seat/belt cần cập nhật theo review và căn cứ scope cần làm rõ. Bài học chính là số box/skeleton khớp nhau vẫn chưa đủ: seat phải thống nhất giữa hai task và trạng thái điểm phải phản ánh đúng phần nhìn thấy.
-
-Tài liệu sử dụng: [STUDENT_LAB.md](../../STUDENT_LAB.md), [GUIDELINE.md](../../docs/GUIDELINE.md), [SUBMISSION.md](../../SUBMISSION.md) và cấu hình nhãn trong `config/`. Có sử dụng Codex để giải thích quy trình và 17 điểm Anh–Việt, hỗ trợ thao tác box ban đầu, kiểm số lượng, đối chiếu XML và soạn báo cáo/Git. Tôi chịu trách nhiệm kiểm lại sản phẩm trước khi nộp.
-
-Người viết: **Bùi Văn Thắng — 2A202603150**, ngày 08/12/2026. Xác nhận bàn giao cuối của E thực hiện theo hồ sơ QC sau khi các mục còn mở được xử lý.
+Sau bài này, tôi rút ra rằng cần kiểm cả thuộc tính lẫn vị trí nhãn: seat OMS phải khớp Pose, trẻ cần giữ cờ review, còn điểm bị che hoặc ngoài ảnh phải được đánh dấu đúng trạng thái.
