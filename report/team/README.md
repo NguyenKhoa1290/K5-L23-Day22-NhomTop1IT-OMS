@@ -5,7 +5,7 @@
 3. Mỗi người điền báo cáo đã chuẩn bị:
     - A: [MAHV01_HoTen01.md](MAHV01_HoTen01.md).
    - B: [2A202603161_PhamVanHung.md](2A202603161_PhamVanHung.md).
-   - C: [MAHV03_HoTen03.md](MAHV03_HoTen03.md).
+   - C: [2A202603137_LeDucLuong.md](2A202603137_LeDucLuong.md).
    - D: [MAHV04_HoTen04.md](MAHV04_HoTen04.md).
    - E: [2A202603168_NguyenDangKhoa.md](2A202603168_NguyenDangKhoa.md).
 4. Đổi tên tệp thành `<MaHocVien>_<HoTenKhongDau>.md`, không có khoảng trắng; cập nhật mã bên trong và liên kết tại đây, TEAM.md. Mỗi mã có đúng một tệp, không giữ thêm bản mã tạm. Checker hiện chấp nhận mã gồm chữ cái Latin không dấu và chữ số; tên có thể ngăn bằng dấu gạch dưới.
