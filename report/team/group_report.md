@@ -10,8 +10,8 @@ Bản tổng hợp kết quả hiện có ngày 08/12/2026. E đã xác nhận c
 - Repository: https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS. Quyền truy cập public cần kiểm trước khi nộp.
 - Level chính thức và hạn nộp: chưa được cung cấp; lấy theo LMS.
 - Bộ dữ liệu: `class-a-student.zip`, ca sáng/class-a; 20 ảnh `d22_wa01.jpg`–`d22_wa20.jpg`.
-- Reviewer, thành viên thứ 5 và người phụ trách tổng hợp: **Nguyễn Đăng Khoa — MSV 2A202603168**.
-- Họ tên và MSV của thành viên A–D, người giữ vai trò trưởng nhóm: chưa được cung cấp; cập nhật tại [TEAM.md](../../TEAM.md).
+- Trưởng nhóm, reviewer E và người phụ trách tổng hợp: **Nguyễn Đăng Khoa — 2A202603168**.
+- A: **Bùi Văn Thắng — 2A202603150**; B: **Phạm Văn Hùng — 2A202603161**; C: **Lê Đức Lượng — 2A202603137**. Danh tính D còn chờ bổ sung tại [TEAM.md](../../TEAM.md).
 - Commit/tag nộp cuối: chưa xác nhận. Tag yêu cầu theo đề: `day22-submission`.
 
 ### Nguồn và cài đặt dữ liệu
@@ -72,11 +72,11 @@ Bản after đã chứa thay đổi này. Review log ghi **fixed** cho vấn đ�
 
 Nguyễn Đăng Khoa xác nhận đã kiểm các ảnh có trẻ và phát hiện trẻ trong ảnh tối, nhưng chưa chỉ rõ tên ảnh tối trong lời xác nhận. Codex kiểm thêm `wa05`, thấy person child S3 và ghế trẻ trong ảnh tối. Không gán lời xác nhận về một ảnh cụ thể cho reviewer khi chưa có thông tin.
 
-Belt hiện là `not_fastened`; mức tối khiến bằng chứng vùng dây chưa đủ để chấp nhận. Nhận xét ban đầu được lưu lại; sau đó E xác nhận belt đạt. Review log đóng **ignored — QC_BELT_DARK** theo chấp nhận của E, không tự ghi rằng nhãn đã thay đổi.
+Sau góp ý về ảnh tối, Bùi Văn Thắng kiểm lại vùng dây an toàn và giữ `belt=not_fastened`. E đã xác nhận mục belt đạt; review log đóng **ignored — QC_BELT_DARK** theo kết quả review. Nhãn belt giữ nguyên sau khi kiểm lại.
 
 ### Ca 3 — Seat OMS/Pose tại d22_wa03.jpg
 
-OMS có person mang S3 và S4; Pose có skeleton S3 và S5. `verify-submission` báo skeleton `9a8d59567e9aa209-p2` ở S5 không có box person cùng seat. Ảnh cho thấy người bên phải, nhưng E cần xác định theo vị trí hông trước khi thống nhất nhãn. Đây là trạng thái trước sửa. CVAT hiện có person S3/S5, khớp Pose. Đã xuất lại after và verify-submission thành công; review log ghi **fixed — QC_SEAT_LINK**.
+Before có person OMS ở S3/S4 nhưng skeleton ở S3/S5. Bùi Văn Thắng kiểm lại và sửa seat của person bên phải từ S4 sang S5 trên CVAT. Hai person hiện ở S3/S5, khớp Pose. E đã xác nhận seat đạt và xuất lại after; `verify-submission` thành công, review log ghi **fixed — QC_SEAT_LINK**.
 
 ### Ca 4 — Độ ôm box tại d22_wa20.jpg
 
@@ -112,14 +112,15 @@ Bản after mới đã xuất; checker vẫn có 0 ERROR, 8 R_PENDING do giữ c
 
 Đã có bốn XML, hai CSV QC và manifest; tên/kích thước ảnh khớp manifest, metadata đã bỏ, verify-submission đạt về định dạng và schema. Hồ sơ trước xác nhận QC được lưu cục bộ trong work/before_final_qc_confirmation/ để truy vết.
 
-Còn cần A–D bổ sung danh tính và nội dung báo cáo thực tế, điền Level/hạn LMS, kiểm repo public, commit và tag day22-submission, rồi từng thành viên nộp LMS. Checker chấp nhận mã tạm về cú pháp không có nghĩa đã đủ thông tin thành viên thật. Chưa xác nhận các bước nộp này hoàn tất.
+Đã bổ sung danh tính và báo cáo cá nhân của A, B, C, E. D cần hoàn thiện thông tin và báo cáo; nhóm còn cần điền Level/hạn LMS, kiểm repo public, commit và tag day22-submission, rồi từng thành viên nộp LMS. Chưa xác nhận các bước nộp này hoàn tất.
+
 ## Phân công và lệnh chạy lại
 
 ### Phân công
 
-- A: OMS wa01–wa05; Pose wa01, wa03, wa04, wa05. Danh tính và đóng góp chi tiết chờ bổ sung trong báo cáo cá nhân.
-- B: OMS wa06–wa10; Pose wa08, wa09, wa13, wa20. Danh tính và đóng góp chi tiết chờ bổ sung.
-- C: sửa OMS wa11–wa20 từ prelabel. Danh tính và đóng góp chi tiết chờ bổ sung.
+- A: **Bùi Văn Thắng — 2A202603150**; OMS Job #58 trên wa01–wa05, Pose Job #62 trên wa01, wa03, wa04, wa05. Hoàn thành 8 box OMS (6 person, 2 child_seat) và 5 skeleton; sửa seat wa03, kiểm lại và giữ nhãn belt wa05. [Báo cáo cá nhân](2A202603150_BuiVanThang.md).
+- B: **Phạm Văn Hùng — 2A202603161**; OMS wa06–wa10, Pose wa08, wa09, wa13, wa20. [Báo cáo cá nhân](2A202603161_PhamVanHung.md).
+- C: **Lê Đức Lượng — 2A202603137**; sửa OMS wa11–wa20 từ prelabel. [Báo cáo cá nhân](2A202603137_LeDucLuong.md).
 - D: gán độc lập OMS wa08, wa11, wa13, wa15, wa17; Pose wa08, wa13, wa20. Danh tính và biên bản đối chiếu chờ bổ sung.
 - E: **Nguyễn Đăng Khoa — 2A202603168**; review trẻ, theo dõi sửa wa15, điều phối QC và tổng hợp hồ sơ. [Báo cáo cá nhân](2A202603168_NguyenDangKhoa.md).
 
