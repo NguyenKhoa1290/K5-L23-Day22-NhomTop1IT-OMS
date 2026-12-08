@@ -13,8 +13,7 @@
 
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
-| 1 | [Họ tên A] | MAHV01 | A: OMS w01–w05; pose w01, w03, w04, w05 |
-| 2 | [Họ tên B] | MAHV02 | B: OMS w06–w10; pose w08, w09, w13, w20 |
+| 1 | [Họ tên A] | MAHV01 | A: OMS w01–w05; pose w01, w03, w0  |Phạm Văn Hùng   2 2A202603161tên B] | MAHV02 | B: OMS w06–w10; pose w08, w09, w13, w20 |
 | 3 | [Họ tên C] | MAHV03 | C: Sửa OMS w11–w20 từ prelabel |
 | 4 | [Họ tên D] | MAHV04 | D: OMS độc lập w08, w11, w13, w15, w17; pose độc lập w08, w13, w20 |
 | 5 | Nguyễn Đăng Khoa | 2A202603168 | E: Reviewer, QC, checker, báo cáo và kiểm hồ sơ nộp |
