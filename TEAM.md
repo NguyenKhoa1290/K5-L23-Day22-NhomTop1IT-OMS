@@ -15,7 +15,7 @@
 |---:|---|---|---|
 | 1 | [Họ tên A] | MAHV01 | A: OMS w01–w05; pose w01, w03, w04, w05 |
 | 2 | Phạm Văn Hùng | 2A202603161 | B: OMS w06–w10; pose w08, w09, w13, w20 |
-| 3 | [Họ tên C] | MAHV03 | C: Sửa OMS w11–w20 từ prelabel |
+| 3 | Lê Đức Lượng | 2A202603137 | C: Sửa OMS w11–w20 từ prelabel |
 | 4 | [Họ tên D] | MAHV04 | D: OMS độc lập w08, w11, w13, w15, w17; pose độc lập w08, w13, w20 |
 | 5 | Nguyễn Đăng Khoa | 2A202603168 | E: Reviewer, QC, checker, báo cáo và kiểm hồ sơ nộp |
 
@@ -31,7 +31,7 @@
 
 - A: [MAHV01_HoTen01.md](report/team/MAHV01_HoTen01.md)
 - B: [2A202603161_PhamVanHung.md](report/team/2A202603161_PhamVanHung.md)
-- C: [MAHV03_HoTen03.md](report/team/MAHV03_HoTen03.md)
+- C: [2A202603137_LeDucLuong.md](report/team/2A202603137_LeDucLuong.md)
 - D: [MAHV04_HoTen04.md](report/team/MAHV04_HoTen04.md)
 - E: [2A202603168_NguyenDangKhoa.md](report/team/2A202603168_NguyenDangKhoa.md)
 
