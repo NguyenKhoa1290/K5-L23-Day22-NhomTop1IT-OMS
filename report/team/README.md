@@ -3,8 +3,8 @@
 1. Điền [TEAM.md](../../TEAM.md): thay MAHV01–MAHV04 bằng mã học viên/MSSV thật và điền họ tên. Giữ tiêu đề `## Thành viên` và bốn cột bảng.
 2. Điền [báo cáo nhóm](group_report.md), giữ đủ bốn mục chính theo đề.
 3. Mỗi người điền báo cáo đã chuẩn bị:
-   - A: [MAHV01_HoTen01.md](MAHV01_HoTen01.md).
-   - B: [MAHV02_HoTen02.md](MAHV02_HoTen02.md).
+   - A: [MAHV01_HoTen01.md](MAHV01_HoTen01
+   -B : 2A202603161_PhamVanHung.md02.md).
    - C: [MAHV03_HoTen03.md](MAHV03_HoTen03.md).
    - D: [MAHV04_HoTen04.md](MAHV04_HoTen04.md).
    - E: [2A202603168_NguyenDangKhoa.md](2A202603168_NguyenDangKhoa.md).
