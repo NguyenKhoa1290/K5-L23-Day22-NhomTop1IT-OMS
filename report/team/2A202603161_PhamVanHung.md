@@ -92,7 +92,7 @@
 - QC / review log: [phiếu QC](../../qc/qc_form.csv) mục 2 dẫn ghế trống wa06 S3, wa07 S3; mục 6 dẫn hai item wa10; mục 4 các trẻ giữ `can_review=true`, gồm wa08. [Review log](../../qc/review_log.csv): `d22_wa08.jpg`, `R_PENDING`, child S3, `ignored`. Ba mục QC open (wa03, wa05, wa20) không thuộc phạm vi OMS của tôi.
 - Báo cáo nhóm: [group_report.md](group_report.md), mục "Pose và giới hạn kiểm scope" (wa09 chưa có skeleton) và "Quyết định hiện tại: Hold", việc 4.
 - Lệnh trực tiếp chạy: không tự chạy checker. Reviewer E chạy `normalize` và `check` trên before/after ngày 2026-12-08: 0 ERROR, 8 REVIEW (đều `R_PENDING`), không có lỗi thuộc ảnh wa06, wa07, wa09, wa10.
-- Commit có đóng góp nếu có: nhãn nằm trong [`313655d`](https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS/commit/313655dd7d2ca277081420287c2907a134f14a68) (E push export); báo cáo này ở commit [Điền SHA sau khi push].
+- Commit có đóng góp nếu có: nhãn nằm trong [`313655d`](https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS/commit/313655dd7d2ca277081420287c2907a134f14a68) (E push export); báo cáo này ở commit [`8e6d9a2`](https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS/commit/8e6d9a2).
 
 ### 7. Tự đánh giá và xác nhận
 
