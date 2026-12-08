@@ -1,156 +1,146 @@
-# Báo cáo nhóm Day 22 OMS
+# Báo cáo nhóm Day 22 OMS — Top1IT
 
-> Mẫu cho nhóm 5 người. Thay [Điền] bằng thông tin thật. Phần chưa làm ghi “Chưa thực hiện”. Các lệnh, phân công và checklist trong mẫu chưa phải kết quả đã hoàn thành.
+Bản tổng hợp kết quả hiện có ngày 08/12/2026. Hồ sơ dùng để chia sẻ và rà soát trong nhóm; trạng thái bàn giao hiện là **Hold**, chưa phải bản xác nhận đạt cuối cùng.
 
 ## Seat map và bộ dữ liệu
 
-### 1. Thông tin chung
+### Thông tin nhóm và phạm vi
 
-- Tên nhóm / Level / ca: [Điền]
-- Mã gói đề / tiền tố ảnh: [Điền; d22_wa hoặc d22_wb]
-- Ngày thực hiện / hạn nộp GMT+7: [Điền theo LMS]
-- URL fork public: [Điền]
-- Trưởng nhóm – mã học viên: [Điền]
-- Reviewer – mã học viên: [Điền]
-- Người tổng hợp – mã học viên: [Điền]
-- Danh sách 5 thành viên: [TEAM.md](../../TEAM.md)
-- Commit nộp cuối / tag: [SHA thực tế] / `day22-submission`
+- Nhóm: Top1IT, theo tên repository `K5-L23-Day22-NhomTop1IT-OMS`.
+- Repository: https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS. Quyền truy cập public cần kiểm trước khi nộp.
+- Level chính thức và hạn nộp: chưa được cung cấp; lấy theo LMS.
+- Bộ dữ liệu: `class-a-student.zip`, ca sáng/class-a; 20 ảnh `d22_wa01.jpg`–`d22_wa20.jpg`.
+- Reviewer, thành viên thứ 5 và người phụ trách tổng hợp: **Nguyễn Đăng Khoa — MSV 2A202603168**.
+- Họ tên và MSV của thành viên A–D, người giữ vai trò trưởng nhóm: chưa được cung cấp; cập nhật tại [TEAM.md](../../TEAM.md).
+- Commit/tag nộp cuối: chưa xác nhận. Tag yêu cầu theo đề: `day22-submission`.
 
-### 2. Nguồn dữ liệu và phạm vi
+### Nguồn và cài đặt dữ liệu
 
-- Nguồn: SVIRO / DFKI, giấy phép CC BY-NC-SA 4.0 theo [quy định dữ liệu](../../docs/DATA_USAGE.md).
-- Gói ZIP đã nhận / thư mục giải nén: [Điền; không ghi thông tin tài khoản]
-- Lệnh install-pack và kết quả kiểm checksum: [Điền bằng chứng thực tế]
-- Manifest: [qc/pack_manifest.jsonl](../../qc/pack_manifest.jsonl), giữ nguyên bản do install-pack tạo.
-- Số ảnh bài làm đã kiểm: [Điền; yêu cầu 20].
-- Pose trên 8 ảnh: w01, w03, w04, w05, w08, w09, w13, w20.
-- Trong bằng chứng dùng tên JPEG đầy đủ của đúng ca. Demo/calibration không phải ảnh nộp.
+Ảnh cabin render từ SVIRO / DFKI, giấy phép CC BY-NC-SA 4.0. Quy định áp dụng tại [DATA_USAGE.md](../../docs/DATA_USAGE.md). Ảnh lớp, ZIP và prelabel giữ trên máy, không đưa vào fork public.
 
-### 3. Seat map và calibration
+Gói được giải nén ngoài repository tại `../class-a-student`. Đã chạy `python -m oms_lab install-pack --pack "../class-a-student"` thành công: kiểm SHA-256 và cài 20 ảnh; sinh `work/images.jsonl` và [qc/pack_manifest.jsonl](../../qc/pack_manifest.jsonl). Manifest demo/calibration được giữ riêng theo starter.
 
-- Seat map: `config/seat_maps/zoe_rear.json`. S3 trái ảnh, S4 giữa, S5 phải ảnh; S1/S2 không quan sát được.
-- Cách nhóm xác định ghế theo vị trí hông: [Điền].
-- Kết quả calibration d22_c01–d22_c04: [Nhận định thống nhất, bất đồng và cách xử lý].
-- Cách áp dụng box phần nhìn thấy, age, belt, occluded, can_review: [Dẫn quy tắc và ví dụ ảnh cụ thể].
-- Pose: 17 ID theo phía ảnh; outside không dùng tọa độ để chấm. Ghi cách nhóm kiểm scope theo guideline: [Điền].
+Pose chỉ áp dụng cho 8 ảnh: `wa01`, `wa03`, `wa04`, `wa05`, `wa08`, `wa09`, `wa13`, `wa20`. Trong các tên rút gọn này, `wa01` tương ứng `d22_wa01.jpg`. Không dùng demo/calibration làm ảnh nộp. Chưa có ghi chú calibration thực tế của nhóm để đưa vào báo cáo.
 
-### 4. Thiết lập CVAT
+### Quy tắc gán nhãn áp dụng
 
-- Task OMS / Pose: [Tên hoặc ID task; không ghi token].
-- Nhãn cấu hình: `config/cvat_oms_labels.json`, `config/cvat_pose_labels.json`.
-- Số ảnh / job thực tế: OMS [ ] / [ ]; Pose [ ] / [ ].
-- Kiểm nhập work_noisy.xml trên w11–w20: [Kết quả].
-- Người kiểm quyền sửa và export – mã học viên: [Điền, kết quả].
+Seat map `config/seat_maps/zoe_rear.json`: S3 trái ảnh, S4 giữa, S5 phải ảnh; S1/S2 không quan sát được. Xác định seat từ vị trí hông đặt lên ghế, không từ đầu hoặc tay. Box ôm phần nhìn thấy; ghế trẻ trống vẫn cần `child_seat`.
+
+Tuổi trẻ cần có căn cứ từ ảnh và giữ `can_review=true`. Nhãn dây an toàn dựa trên bằng chứng nhìn thấy; trường hợp không đủ căn cứ dùng `unknown`. Pose dùng 17 ID theo phía ảnh: ID chẵn 2–16 bên phải ảnh, ID lẻ 3–17 bên trái ảnh, ID 1 là mũi. Điểm ngoài ảnh hoặc không suy được vị trí dùng outside theo guideline. Người đủ scope cần ít nhất 6 điểm visible và ít nhất một mốc đầu ID 1–5 visible/occluded. Ca chưa đủ căn cứ cần ghi lý do và reviewer quyết định.
+
+### Thiết lập CVAT thực tế
+
+Đã tạo trên CVAT cục bộ `http://localhost:8080`:
+
+- OMS task **52**, `class-a-NhomTop1IT-OMS`: 20 ảnh, 4 job **58–61**, segment size 5, overlap 0. Đã nhập 19 box prelabel trên ảnh 11–20.
+- Pose task **53**, `class-a-NhomTop1IT-Pose`: 8 ảnh, 2 job **62–63**, segment size 4, overlap 0; bắt đầu từ ảnh trống.
+- OMS độc lập task **54**, job **64**: `wa08`, `wa11`, `wa13`, `wa15`, `wa17`; bắt đầu từ ảnh trống.
+- Pose độc lập task **55**, job **65**: `wa08`, `wa13`, `wa20`; bắt đầu từ ảnh trống.
+
+Nhãn lấy từ `config/cvat_oms_labels.json` và `config/cvat_pose_labels.json`; Pose có nhãn `person`, 17 điểm và thuộc tính seat. Việc tạo task, tải ảnh, export và kiểm bằng CLI được Codex hỗ trợ. Liên kết localhost chỉ mở được từ máy đang chạy CVAT.
 
 ## Before/after và ca khó
 
-### 1. Hồ sơ xuất trước và sau review
+### Sản phẩm đã xuất
 
-- [Before OMS](../../exports/before/oms.xml): [Người xuất – mã học viên; thời điểm; số ảnh].
-- [Before Pose](../../exports/before/pose.xml): [Người xuất – mã học viên; thời điểm; số ảnh].
-- [After OMS](../../exports/after/oms.xml): [Người xuất – mã học viên; thời điểm; số ảnh].
-- [After Pose](../../exports/after/pose.xml): [Người xuất – mã học viên; thời điểm; số ảnh].
-- Định dạng yêu cầu: CVAT for images 1.1; mỗi OMS 20 ảnh, mỗi Pose đúng 8 ảnh.
+Đã export ở cấp task, định dạng CVAT for images 1.1, không kèm JPEG:
 
-### 2. Kết quả checker
+- [Before OMS](../../exports/before/oms.xml): 20 ảnh, 40 box.
+- [Before Pose](../../exports/before/pose.xml): 8 ảnh, 9 skeleton.
+- [After OMS](../../exports/after/oms.xml): 20 ảnh, 40 box.
+- [After Pose](../../exports/after/pose.xml): 8 ảnh, 9 skeleton.
 
-Điền từ summary.json của từng lượt và compare.json, không suy ra số liệu từ cảm nhận.
+Tên ảnh và kích thước đã được đối chiếu manifest. Metadata CVAT đã được loại bỏ khỏi cả bốn XML, giữ nhãn và tọa độ. Before được giữ làm mốc trước sửa. ZIP export gốc before lưu cục bộ trong `work/cvat_exports/`.
 
-- Before: [Số ERROR, REVIEW và các chỉ số thực tế có trong output].
-- After: [Số ERROR, REVIEW và các chỉ số thực tế có trong output].
-- Mã rule đã xử lý / còn lại: [Điền].
-- Diễn giải thay đổi: [Tên ảnh, lỗi, cách sửa và bằng chứng].
-- Vị trí log cục bộ / người chạy – mã học viên / ngày: [Điền].
-- `reports/` và `work/` được gitignore; chép số liệu và lý do cần thiết vào hồ sơ nộp để người chấm đọc được trên fork.
-- Checker không xác nhận đầy đủ người bị bỏ sót; không dùng số cảnh báo để suy ra tỷ lệ lỗi so với gold của Coach.
+Bản độc lập D lưu tại `work/independent/oms.xml` (5 ảnh, 14 box) và `work/independent/pose.xml` (3 ảnh, 4 skeleton). Chưa có biên bản đối chiếu đầy đủ từng box/điểm giữa lượt chính và D, nên báo cáo không xác nhận hai lượt hoàn toàn thống nhất.
 
-### 3. Đối chiếu gán độc lập
+### Kết quả kiểm tra trước/sau
 
-- OMS độc lập: w08, w11, w13, w15, w17. Pose độc lập: w08, w13, w20.
-- Người gán lần đầu / người gán độc lập / reviewer – mã học viên: [Điền].
-- Hai bản được lưu ở đâu, thời điểm export trước khi mở bản còn lại: [Điền].
-- Phạm vi thống nhất: [Tên JPEG, lớp/thuộc tính/điểm đã đối chiếu].
-- Bất đồng: [Tên JPEG, hai nhận định và bằng chứng của mỗi bên].
-- Kết luận reviewer: [Cách xử lý, người xác nhận, mục review log].
-- Nếu không có bất đồng: [Nêu phạm vi và bằng chứng đã kiểm; không chỉ ghi “không lỗi”].
+Cả hai lượt đều có 20 ảnh được normalize, 40 box, 9 pose; checker `check` trả **0 ERROR và 8 REVIEW**, tất cả REVIEW mang mã `R_PENDING`. Số cảnh báo không giảm sau sửa tuổi vì `can_review=true` của trẻ vẫn được giữ.
 
-### 4. Ca khó — sao chép khối này cho mỗi ca
+Bản OMS after gồm 20 person, 15 child_seat và 5 item. Có 8 person mang age=child. Thuộc tính belt của person gồm 17 `not_fastened`, 3 `unknown`; đây là thống kê nhãn, không phải xác nhận mọi nhãn belt đều đúng.
 
-- Mã ca: [CASE-01].
-- Tên JPEG đầy đủ / annotation ID / seat: [Điền].
-- Người phát hiện – mã học viên: [Điền].
-- Vấn đề hoặc mã rule: [Điền].
-- Nhận định lượt 1 / lượt độc lập: [Điền].
-- Bằng chứng trên ảnh và quy tắc guideline: [Điền].
-- Thay đổi before → after: [Box, lớp, thuộc tính hoặc ID điểm cụ thể].
-- Quyết định reviewer – mã học viên / lý do: [Điền].
-- Trạng thái và dòng tương ứng trong review_log.csv: [Điền].
+`verify-submission` phát hiện lỗi liên kết seat ở `wa03`, dù `check` không báo ERROR. Hai lệnh có phạm vi kiểm tra khác nhau; **0 ERROR của check chưa có nghĩa toàn bộ bài nộp hợp lệ**. Không có gold của Coach nên chưa tính tỷ lệ lỗi, IoU theo gold hoặc điểm C2.
 
-### 5. Pose và scope
+### Ca 1 — Sửa nhãn tuổi tại d22_wa15.jpg
 
-- Với từng ảnh: [Tên JPEG; số người đủ scope theo kiểm ảnh; số skeleton thực tế].
-- Kiểm 17 ID, phía ảnh và seat trùng box person: [Người kiểm – mã học viên; kết quả].
-- Điểm occluded/outside cần giải thích: [Ảnh, person/seat, ID điểm, căn cứ].
-- Ca UNCERTAIN_SCOPE hoặc không đủ scope: [Ảnh, số điểm visible, mốc đầu, quyết định và bằng chứng].
-- Ca người lớn bế trẻ hoặc nhiều người cùng seat: [Nếu có, cách phân biệt person/skeleton; nếu không có, ghi đã kiểm].
+Người ở S5 trong bản before mang `age=adult`, annotation chuẩn hóa `74ee075b719f8332-b3`. Sau review, người dùng thông báo đã sửa; đối chiếu CVAT xác nhận shape **28111** đã đổi sang `age=child`, giữ `can_review=true`, `belt=not_fastened`, bbox `[600,230,814,569]`.
+
+Bản after đã chứa thay đổi này. Review log ghi **fixed** cho vấn đề tuổi. Việc giữ R_PENDING không phải nhãn tuổi chưa sửa; cờ review vẫn cần được giữ theo guideline.
+
+### Ca 2 — Trẻ trong ảnh tối d22_wa05.jpg
+
+Nguyễn Đăng Khoa xác nhận đã kiểm các ảnh có trẻ và phát hiện trẻ trong ảnh tối, nhưng chưa chỉ rõ tên ảnh tối trong lời xác nhận. Codex kiểm thêm `wa05`, thấy person child S3 và ghế trẻ trong ảnh tối. Không gán lời xác nhận về một ảnh cụ thể cho reviewer khi chưa có thông tin.
+
+Belt hiện là `not_fastened`; mức tối khiến bằng chứng vùng dây chưa đủ để chấp nhận. Review log ghi **open — QC_BELT_DARK** để E kiểm và quyết định có cần đổi sang `unknown`. Chưa sửa nhãn này.
+
+### Ca 3 — Seat OMS/Pose tại d22_wa03.jpg
+
+OMS có person mang S3 và S4; Pose có skeleton S3 và S5. `verify-submission` báo skeleton `9a8d59567e9aa209-p2` ở S5 không có box person cùng seat. Ảnh cho thấy người bên phải, nhưng E cần xác định theo vị trí hông trước khi thống nhất nhãn. Review log ghi **open — QC_SEAT_LINK**; chưa sửa chỉ để làm checker đạt.
+
+### Ca 4 — Độ ôm box tại d22_wa20.jpg
+
+Person child S5 có bbox `[605.50,228.60,859.10,590.07]`. Khi kiểm ảnh gốc, mép dưới box còn dư phần đệm ghế dưới giày. Cần reviewer kiểm lại độ ôm phần người nhìn thấy và cờ occluded. Review log ghi **open — QC_BOX_TIGHTNESS**. Đây là nhận xét kiểm ảnh, chưa phải kết quả đo IoU theo gold.
+
+### Pose và giới hạn kiểm scope
+
+Số skeleton theo ảnh trong bản after: wa01: 1; wa03: 2; wa04: 1; wa05: 1; wa08: 2; wa09: 0; wa13: 1; wa20: 1. Tổng cộng 9 skeleton.
+
+`check` không báo lỗi ID điểm hoặc hình học pose, nhưng độ đầy đủ theo từng người và scope vẫn cần kiểm bằng mắt. Đặc biệt, `wa09` có trong phạm vi pose nhưng chưa có skeleton: cần reviewer xác định người trong ảnh đủ scope hay không và ghi căn cứ; không tự kết luận đây là bỏ sót hoặc hợp lệ khi chưa có bằng chứng.
 
 ## QC và quyết định bàn giao
 
-### 1. Hồ sơ QC
+### Phiếu QC và review log
 
-- [qc_form.csv](../../qc/qc_form.csv): [Người hoàn thiện – mã học viên; ngày]. Đủ 8 câu, yes/no/N/A, bằng chứng và người kiểm.
-- [review_log.csv](../../qc/review_log.csv): [Người quản lý – mã học viên].
-- Số vấn đề open / confirmed / ignored / fixed: [Điền số thực tế].
-- ERROR còn lại và cách xử lý: [Điền].
-- REVIEW giữ lại: [Ảnh, rule, bằng chứng, lý do và người xác nhận].
-- R_CHILD_REVIEW_FLAG: [Kiểm tuổi và can_review từng ca liên quan].
-- Thiếu sót phát hiện bằng mắt nhưng checker không báo: [Điền].
+[Phiếu QC](../../qc/qc_form.csv) có đủ 8 mục, bằng chứng và người kiểm: **5 yes, 3 no**. Ba mục chưa đạt là seat, belt và độ ôm box/occluded. Nội dung dựa trên kiểm ảnh/XML của Codex cùng kết luận review trẻ do Nguyễn Đăng Khoa cung cấp; các phần cần E xác nhận cuối vẫn được ghi rõ.
 
-### 2. Đề xuất bàn giao
+[Review log](../../qc/review_log.csv) có **11 mục**: 7 ignored, 1 fixed, 3 open, 0 confirmed.
 
-- Quyết định nhóm đề xuất: [Release / Hold / Rework; chọn sau khi kiểm].
-- Căn cứ từ ảnh, hai bản độc lập, checker, QC và review log: [Điền cụ thể].
-- Tồn đọng / người phụ trách – mã học viên / thời hạn: [Điền hoặc xác nhận không còn sau khi kiểm].
-- Kết quả gold từ Coach: [Chưa được cung cấp / kết quả thực tế có nguồn]. Không tự ghi tỷ lệ lỗi gold.
-- Đối chiếu thứ tự trong [RUBRIC.md](../../RUBRIC.md): Rework nếu lỗi box >10%, có từ 3 đơn vị cùng kiểu lỗi, hoặc bỏ sót/gán sai trẻ trong gold; Hold nếu lỗi >5% đến 10% hoặc thuộc tính được chấm <98%; Release nếu lỗi ≤5% và thuộc tính được chấm ≥98%.
-- Đây là đề xuất của nhóm; hồ sơ thiếu bằng chứng vẫn có thể cần Hold dù box đạt Release.
+- 7 ignored: R_PENDING của trẻ ở wa04, wa05, wa08, wa13, wa17, wa18, wa20; E đã chấp nhận nhãn trẻ theo thông tin cung cấp.
+- 1 fixed: wa15 đã sửa adult thành child.
+- 3 open: belt wa05, box wa20, seat OMS/Pose wa03.
 
-### 3. Checklist trước nộp
+Cả 8 nhãn trẻ trong after đều giữ can_review=true; không tắt cờ để làm mất cảnh báo. Không có R_CHILD_REVIEW_FLAG trong kết quả check hiện tại.
 
-- [ ] Bốn XML đúng tên, phạm vi và kích thước ảnh gốc.
-- [ ] Bản after qua schema; độ đầy đủ pose được kiểm bằng mắt.
-- [ ] Đã chạy strip-metadata sau lần export cuối.
-- [ ] verify-submission thành công. Output thực tế: [Điền].
-- [ ] TEAM.md có 5 mã thật và đúng một báo cáo cho mỗi mã.
-- [ ] QC đủ 8 mục, review log có lý do và người kiểm.
-- [ ] Không stage JPEG lớp, ZIP, prelabel hoặc thông tin đăng nhập.
-- [ ] Commit và tag day22-submission đã push, xem được khi chưa đăng nhập.
-- [ ] Cả 5 thành viên nộp URL fork trên LMS.
+### Quyết định hiện tại: Hold
+
+Đề xuất **Hold** ở mức hồ sơ nội bộ vì còn 3 vấn đề QC mở, verify-submission chưa đạt và bằng chứng scope pose chưa đầy đủ. Đây không phải quyết định dựa trên gold hoặc điểm của Coach.
+
+Nguyễn Đăng Khoa phụ trách điều phối các phần còn lại:
+
+1. Cùng người gán kiểm ảnh wa03, thống nhất seat OMS/Pose theo vị trí hông.
+2. Kiểm belt wa05 và quyết định nhãn dựa trên bằng chứng.
+3. Kiểm/chỉnh độ ôm box wa20, kiểm lại occluded.
+4. Bổ sung căn cứ scope wa09 và biên bản đối chiếu với D.
+5. Sau sửa, export lại after, chạy normalize/check/compare, strip-metadata và verify-submission; cập nhật QC và review log theo kết quả mới.
+6. Thu thập họ tên/MSV và báo cáo thật của A–D; bổ sung Level, hạn LMS, commit/tag cuối.
+
+Chưa có thời hạn nội bộ do nhóm công bố. Không tự đề xuất Release khi các mục này chưa được kiểm lại. C1/C3/C4/C5 và C2 theo gold do Coach đánh giá theo [RUBRIC.md](../../RUBRIC.md).
+
+### Tình trạng bàn giao
+
+Đã có bốn XML, hai CSV QC và manifest; số ảnh/kích thước được đối chiếu; metadata đã bỏ. Phiếu QC và review log đã qua kiểm định dạng bằng hàm kiểm của dự án. Chưa xác nhận verify-submission đạt, tag cuối đã push, fork public hoặc mọi thành viên đã nộp LMS. Bốn báo cáo A–D hiện vẫn là khuôn cần thành viên hoàn thiện.
 
 ## Phân công và lệnh chạy lại
 
-### 1. Đóng góp thực tế
+### Phân công
 
-Dẫn [TEAM.md](../../TEAM.md), cập nhật theo công việc đã làm.
+- A: OMS wa01–wa05; Pose wa01, wa03, wa04, wa05. Danh tính và đóng góp chi tiết chờ bổ sung trong báo cáo cá nhân.
+- B: OMS wa06–wa10; Pose wa08, wa09, wa13, wa20. Danh tính và đóng góp chi tiết chờ bổ sung.
+- C: sửa OMS wa11–wa20 từ prelabel. Danh tính và đóng góp chi tiết chờ bổ sung.
+- D: gán độc lập OMS wa08, wa11, wa13, wa15, wa17; Pose wa08, wa13, wa20. Danh tính và biên bản đối chiếu chờ bổ sung.
+- E: **Nguyễn Đăng Khoa — 2A202603168**; review trẻ, theo dõi sửa wa15, điều phối QC và tổng hợp hồ sơ. [Báo cáo cá nhân](2A202603168_NguyenDangKhoa.md).
 
-- A — [Họ tên / mã học viên]: [Ảnh, sản phẩm, liên kết báo cáo cá nhân].
-- B — [Họ tên / mã học viên]: [Ảnh, sản phẩm, liên kết báo cáo cá nhân].
-- C — [Họ tên / mã học viên]: [Ảnh, sản phẩm, liên kết báo cáo cá nhân].
-- D — [Họ tên / mã học viên]: [Phạm vi độc lập, sản phẩm, liên kết báo cáo cá nhân].
-- E — [Họ tên / mã học viên]: [Review, QC, kiểm hồ sơ, liên kết báo cáo cá nhân].
+Phân công theo đề và các task đã tạo, không thay thế xác nhận đóng góp thực tế của từng người. Xem [TEAM.md](../../TEAM.md).
 
-### 2. Môi trường và lệnh tái hiện
+### Môi trường và tái hiện
 
-- Hệ điều hành / Python / môi trường ảo: [Điền].
-- Chạy từ gốc repo trong môi trường đã cài dependency.
-- Các lệnh dưới đây là quy trình; ghi riêng người chạy – mã học viên, ngày, output và exit code thực tế.
+Môi trường đã dùng: Windows, PowerShell, Python 3.11.9; CVAT cục bộ phiên bản 2.74.1. Codex hỗ trợ chạy lệnh; không ghi các lệnh này là do mọi thành viên trực tiếp chạy. 33 test của bộ starter đã đạt trong lần kiểm ban đầu.
+
+Từ gốc repository, sau khi cài dependency theo README:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m pytest -q
 python -m oms_lab preflight --config config/lab.yaml
-# Thay đường dẫn bằng thư mục giải nén của đúng ca:
-python -m oms_lab install-pack --pack "DUONG_DAN_GOI_DA_GIAI_NEN"
 python -m oms_lab normalize --input exports/before --manifest work/images.jsonl --out work/before
 python -m oms_lab check --input work/before --out reports/before --config config/lab.yaml
 python -m oms_lab normalize --input exports/after --manifest work/images.jsonl --out work/after
@@ -160,9 +150,11 @@ python -m oms_lab strip-metadata
 python -m oms_lab verify-submission
 ```
 
-### 3. Nguồn, công cụ và bonus
+Các lượt normalize/check/compare và strip-metadata đã thực hiện; check before/after đều 0 ERROR, 8 REVIEW. Lượt verify-submission gần nhất dừng ở seat Pose wa03, không được ghi là thành công. Vì work/ và reports/ được gitignore, các số liệu cần thiết đã chép vào báo cáo; sau clone cần install-pack đúng gói trước khi chạy các lệnh dùng work/images.jsonl.
 
-- Tài liệu: [STUDENT_LAB.md](../../STUDENT_LAB.md), [GUIDELINE.md](../../docs/GUIDELINE.md), [RUBRIC.md](../../RUBRIC.md), [SUBMISSION.md](../../SUBMISSION.md).
-- AI / tài liệu / mã ngoài đã dùng: [Nguồn truy cập được, mục đích, phần nhóm đã tự kiểm lại].
-- Bonus: [Không thực hiện / công cụ hoặc thí nghiệm, mã src/, lệnh chạy, test, kết quả, giới hạn].
-- Người rà soát báo cáo cuối – mã học viên / ngày: [Điền].
+### Nguồn và hỗ trợ công cụ
+
+- [Đề bài](../../STUDENT_LAB.md), [guideline](../../docs/GUIDELINE.md), [hướng dẫn nộp](../../SUBMISSION.md), [rubric](../../RUBRIC.md), cấu hình schema trong config/schema/.
+- CVAT skeleton: https://docs.cvat.ai/docs/annotation/manual-annotation/shapes/skeletons/.
+- Codex hỗ trợ tạo task/job, xuất XML, chạy checker, kiểm ảnh và soạn báo cáo/QC. Kết luận trẻ của E và sửa wa15 được ghi theo thông tin người dùng và đối chiếu dữ liệu. Nhóm chịu trách nhiệm rà soát trước khi nộp.
+- Chưa có sản phẩm bonus được xác nhận. Không ghi điểm bonus hoặc kết quả gold chưa có.

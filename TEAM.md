@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm: [Điền tên chính thức]
+- Tên nhóm: Top1IT (theo tên repository)
 - Level và ca: [Điền theo LMS; class-a hoặc class-b]
-- Mã gói đề: [Điền gói Coach cấp]
-- URL fork public: [Điền]
+- Mã gói đề: class-a-student.zip
+- URL fork: https://github.com/NguyenKhoa1290/K5-L23-Day22-NhomTop1IT-OMS; cần kiểm public trước nộp
 - Ngày thực hiện / hạn nộp GMT+7: [Điền]
 - Trưởng nhóm – mã học viên: [Điền]
 
@@ -17,11 +17,11 @@
 | 2 | [Họ tên B] | MAHV02 | B: OMS w06–w10; pose w08, w09, w13, w20 |
 | 3 | [Họ tên C] | MAHV03 | C: Sửa OMS w11–w20 từ prelabel |
 | 4 | [Họ tên D] | MAHV04 | D: OMS độc lập w08, w11, w13, w15, w17; pose độc lập w08, w13, w20 |
-| 5 | [Họ tên E] | MAHV05 | E: Reviewer, QC, checker, báo cáo và kiểm hồ sơ nộp |
+| 5 | Nguyễn Đăng Khoa | 2A202603168 | E: Reviewer, QC, checker, báo cáo và kiểm hồ sơ nộp |
 
 ## Hướng dẫn điền mã học viên
 
-- MAHV01–MAHV05 là chỗ điền, chưa phải mã thật. Thay bằng mã học viên/MSSV chính thức.
+- MAHV01–MAHV04 là chỗ điền, chưa phải mã thật. Thay bằng mã học viên/MSSV chính thức.
 - Giữ tiêu đề `## Thành viên`, cột `MSSV` và bốn cột bảng để checker đọc được.
 - Đổi tên tệp cá nhân thành `<MaHocVien>_<HoTenKhongDau>.md`, cập nhật mã bên trong và các liên kết. Mỗi mã đúng một báo cáo; không giữ bản dùng mã tạm sau khi đổi.
 - Phân công là dự kiến theo đề, cần cập nhật theo việc thực tế.
@@ -33,7 +33,7 @@
 - B: [MAHV02_HoTen02.md](report/team/MAHV02_HoTen02.md)
 - C: [MAHV03_HoTen03.md](report/team/MAHV03_HoTen03.md)
 - D: [MAHV04_HoTen04.md](report/team/MAHV04_HoTen04.md)
-- E: [MAHV05_HoTen05.md](report/team/MAHV05_HoTen05.md)
+- E: [2A202603168_NguyenDangKhoa.md](report/team/2A202603168_NguyenDangKhoa.md)
 
 ## Quy ước phối hợp
 
