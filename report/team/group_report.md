@@ -1,6 +1,6 @@
 # Báo cáo nhóm Day 22 OMS — Top1IT
 
-Bản tổng hợp kết quả hiện có ngày 08/12/2026. Hồ sơ dùng để chia sẻ và rà soát trong nhóm; trạng thái bàn giao hiện là **Hold**, chưa phải bản xác nhận đạt cuối cùng.
+Bản tổng hợp kết quả hiện có ngày 08/12/2026. E đã xác nhận cả 8 mục QC đều đạt; bản after được xuất lại và verify-submission thành công. Nhóm đề xuất bàn giao theo kết luận E; chưa có kết quả gold của Coach.
 
 ## Seat map và bộ dữ liệu
 
@@ -60,7 +60,7 @@ Cả hai lượt đều có 20 ảnh được normalize, 40 box, 9 pose; checker
 
 Bản OMS after gồm 20 person, 15 child_seat và 5 item. Có 8 person mang age=child. Thuộc tính belt của person gồm 17 `not_fastened`, 3 `unknown`; đây là thống kê nhãn, không phải xác nhận mọi nhãn belt đều đúng.
 
-`verify-submission` phát hiện lỗi liên kết seat ở `wa03`, dù `check` không báo ERROR. Hai lệnh có phạm vi kiểm tra khác nhau; **0 ERROR của check chưa có nghĩa toàn bộ bài nộp hợp lệ**. Không có gold của Coach nên chưa tính tỷ lệ lỗi, IoU theo gold hoặc điểm C2.
+Lượt verify-submission trước đây phát hiện lỗi seat wa03. Sau khi cập nhật CVAT, OMS đã có person S3/S5 khớp Pose; xuất lại after và verify-submission thành công. Không có gold của Coach nên chưa tính tỷ lệ lỗi, IoU theo gold hoặc điểm C2.
 
 ### Ca 1 — Sửa nhãn tuổi tại d22_wa15.jpg
 
@@ -72,15 +72,15 @@ Bản after đã chứa thay đổi này. Review log ghi **fixed** cho vấn đ�
 
 Nguyễn Đăng Khoa xác nhận đã kiểm các ảnh có trẻ và phát hiện trẻ trong ảnh tối, nhưng chưa chỉ rõ tên ảnh tối trong lời xác nhận. Codex kiểm thêm `wa05`, thấy person child S3 và ghế trẻ trong ảnh tối. Không gán lời xác nhận về một ảnh cụ thể cho reviewer khi chưa có thông tin.
 
-Belt hiện là `not_fastened`; mức tối khiến bằng chứng vùng dây chưa đủ để chấp nhận. Review log ghi **open — QC_BELT_DARK** để E kiểm và quyết định có cần đổi sang `unknown`. Chưa sửa nhãn này.
+Belt hiện là `not_fastened`; mức tối khiến bằng chứng vùng dây chưa đủ để chấp nhận. Nhận xét ban đầu được lưu lại; sau đó E xác nhận belt đạt. Review log đóng **ignored — QC_BELT_DARK** theo chấp nhận của E, không tự ghi rằng nhãn đã thay đổi.
 
 ### Ca 3 — Seat OMS/Pose tại d22_wa03.jpg
 
-OMS có person mang S3 và S4; Pose có skeleton S3 và S5. `verify-submission` báo skeleton `9a8d59567e9aa209-p2` ở S5 không có box person cùng seat. Ảnh cho thấy người bên phải, nhưng E cần xác định theo vị trí hông trước khi thống nhất nhãn. Review log ghi **open — QC_SEAT_LINK**; chưa sửa chỉ để làm checker đạt.
+OMS có person mang S3 và S4; Pose có skeleton S3 và S5. `verify-submission` báo skeleton `9a8d59567e9aa209-p2` ở S5 không có box person cùng seat. Ảnh cho thấy người bên phải, nhưng E cần xác định theo vị trí hông trước khi thống nhất nhãn. Đây là trạng thái trước sửa. CVAT hiện có person S3/S5, khớp Pose. Đã xuất lại after và verify-submission thành công; review log ghi **fixed — QC_SEAT_LINK**.
 
 ### Ca 4 — Độ ôm box tại d22_wa20.jpg
 
-Person child S5 có bbox `[605.50,228.60,859.10,590.07]`. Khi kiểm ảnh gốc, mép dưới box còn dư phần đệm ghế dưới giày. Cần reviewer kiểm lại độ ôm phần người nhìn thấy và cờ occluded. Review log ghi **open — QC_BOX_TIGHTNESS**. Đây là nhận xét kiểm ảnh, chưa phải kết quả đo IoU theo gold.
+Person child S5 có bbox `[605.50,228.60,859.10,590.07]`. Khi kiểm ảnh gốc, mép dưới box còn dư phần đệm ghế dưới giày. Cần reviewer kiểm lại độ ôm phần người nhìn thấy và cờ occluded. Đây là nhận xét kiểm ảnh, chưa phải kết quả đo IoU theo gold. E đã xác nhận box/Occluded đạt; review log đóng **ignored — QC_BOX_TIGHTNESS** theo quyết định E.
 
 ### Pose và giới hạn kiểm scope
 
@@ -92,35 +92,27 @@ Số skeleton theo ảnh trong bản after: wa01: 1; wa03: 2; wa04: 1; wa05: 1; 
 
 ### Phiếu QC và review log
 
-[Phiếu QC](../../qc/qc_form.csv) có đủ 8 mục, bằng chứng và người kiểm: **5 yes, 3 no**. Ba mục chưa đạt là seat, belt và độ ôm box/occluded. Nội dung dựa trên kiểm ảnh/XML của Codex cùng kết luận review trẻ do Nguyễn Đăng Khoa cung cấp; các phần cần E xác nhận cuối vẫn được ghi rõ.
+[Phiếu QC](../../qc/qc_form.csv) có đủ 8 mục, bằng chứng và người kiểm: **8 yes, 0 no** theo xác nhận cuối của Nguyễn Đăng Khoa — 2A202603168 (E). Nhận xét kỹ thuật trước đó được giữ trong review log; lỗi seat wa03 đã sửa và kiểm lại bằng verify-submission.
 
-[Review log](../../qc/review_log.csv) có **11 mục**: 7 ignored, 1 fixed, 3 open, 0 confirmed.
+[Review log](../../qc/review_log.csv) có **11 mục**: 9 ignored, 2 fixed, 0 open, 0 confirmed.
 
 - 7 ignored: R_PENDING của trẻ ở wa04, wa05, wa08, wa13, wa17, wa18, wa20; E đã chấp nhận nhãn trẻ theo thông tin cung cấp.
-- 1 fixed: wa15 đã sửa adult thành child.
-- 3 open: belt wa05, box wa20, seat OMS/Pose wa03.
+- 2 fixed: wa15 sửa adult thành child; wa03 sửa seat OMS để khớp Pose.
+- 2 ignored bổ sung: nhận xét belt wa05 và box wa20, E chấp nhận nhãn sau review. Không còn mục open.
 
 Cả 8 nhãn trẻ trong after đều giữ can_review=true; không tắt cờ để làm mất cảnh báo. Không có R_CHILD_REVIEW_FLAG trong kết quả check hiện tại.
 
-### Quyết định hiện tại: Hold
+### Quyết định bàn giao sau xác nhận QC
 
-Đề xuất **Hold** ở mức hồ sơ nội bộ vì còn 3 vấn đề QC mở, verify-submission chưa đạt và bằng chứng scope pose chưa đầy đủ. Đây không phải quyết định dựa trên gold hoặc điểm của Coach.
+Nguyễn Đăng Khoa — 2A202603168 (E) xác nhận cả 8 câu hỏi QC đều đạt. Các nhận xét belt wa05 và box wa20 được E chấp nhận; lỗi seat wa03 được sửa trên CVAT và kiểm lại. Không còn mục open trong review log. Đề xuất bàn giao theo kết luận kiểm ảnh của E; không đồng nhất đề xuất này với Release tự động theo tỷ lệ lỗi gold của Coach.
 
-Nguyễn Đăng Khoa phụ trách điều phối các phần còn lại:
-
-1. Cùng người gán kiểm ảnh wa03, thống nhất seat OMS/Pose theo vị trí hông.
-2. Kiểm belt wa05 và quyết định nhãn dựa trên bằng chứng.
-3. Kiểm/chỉnh độ ôm box wa20, kiểm lại occluded.
-4. Bổ sung căn cứ scope wa09 và biên bản đối chiếu với D.
-5. Sau sửa, export lại after, chạy normalize/check/compare, strip-metadata và verify-submission; cập nhật QC và review log theo kết quả mới.
-6. Thu thập họ tên/MSV và báo cáo thật của A–D; bổ sung Level, hạn LMS, commit/tag cuối.
-
-Chưa có thời hạn nội bộ do nhóm công bố. Không tự đề xuất Release khi các mục này chưa được kiểm lại. C1/C3/C4/C5 và C2 theo gold do Coach đánh giá theo [RUBRIC.md](../../RUBRIC.md).
+Bản after mới đã xuất; checker vẫn có 0 ERROR, 8 R_PENDING do giữ can_review=true. verify-submission trả “Submission format and final annotation schema OK”. E đã xác nhận QC hình ảnh; phần ghi căn cứ scope wa09 và biên bản so sánh chi tiết với D vẫn nên bổ sung để người chấm đối chiếu được, không tự ghi đã có tài liệu đó.
 
 ### Tình trạng bàn giao
 
-Đã có bốn XML, hai CSV QC và manifest; số ảnh/kích thước được đối chiếu; metadata đã bỏ. Phiếu QC và review log đã qua kiểm định dạng bằng hàm kiểm của dự án. Chưa xác nhận verify-submission đạt, tag cuối đã push, fork public hoặc mọi thành viên đã nộp LMS. Bốn báo cáo A–D hiện vẫn là khuôn cần thành viên hoàn thiện.
+Đã có bốn XML, hai CSV QC và manifest; tên/kích thước ảnh khớp manifest, metadata đã bỏ, verify-submission đạt về định dạng và schema. Hồ sơ trước xác nhận QC được lưu cục bộ trong work/before_final_qc_confirmation/ để truy vết.
 
+Còn cần A–D bổ sung danh tính và nội dung báo cáo thực tế, điền Level/hạn LMS, kiểm repo public, commit và tag day22-submission, rồi từng thành viên nộp LMS. Checker chấp nhận mã tạm về cú pháp không có nghĩa đã đủ thông tin thành viên thật. Chưa xác nhận các bước nộp này hoàn tất.
 ## Phân công và lệnh chạy lại
 
 ### Phân công
@@ -150,7 +142,7 @@ python -m oms_lab strip-metadata
 python -m oms_lab verify-submission
 ```
 
-Các lượt normalize/check/compare và strip-metadata đã thực hiện; check before/after đều 0 ERROR, 8 REVIEW. Lượt verify-submission gần nhất dừng ở seat Pose wa03, không được ghi là thành công. Vì work/ và reports/ được gitignore, các số liệu cần thiết đã chép vào báo cáo; sau clone cần install-pack đúng gói trước khi chạy các lệnh dùng work/images.jsonl.
+Các lượt normalize/check/compare và strip-metadata đã thực hiện; check before/after đều 0 ERROR, 8 REVIEW. Lượt verify-submission trước dừng ở seat Pose wa03; sau sửa và xuất lại after, lượt mới nhất thành công về định dạng và schema. Vì work/ và reports/ được gitignore, các số liệu cần thiết đã chép vào báo cáo; sau clone cần install-pack đúng gói trước khi chạy các lệnh dùng work/images.jsonl.
 
 ### Nguồn và hỗ trợ công cụ
 
