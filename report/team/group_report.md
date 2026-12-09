@@ -1,6 +1,8 @@
 # Báo cáo nhóm Day 22 OMS — Top1IT
 
-Bản tổng hợp kết quả hiện có ngày 08/12/2026. E đã xác nhận cả 8 mục QC đều đạt; bản after được xuất lại và verify-submission thành công. Nhóm đề xuất bàn giao theo kết luận E; chưa có kết quả gold của Coach.
+Bản tổng hợp cập nhật ngày 09/12/2026. E đã xác nhận cả 8 mục QC đều đạt; bản after được xuất lại và verify-submission thành công. Nhóm vẫn còn các dữ liệu nộp cần hoàn thiện: thông tin thành viên D, Level/hạn LMS, rà scope pose wa09 và xác nhận trạng thái cuối trước commit/tag.
+
+Phần gold của Coach chưa có, nên báo cáo này không khẳng định kết quả điểm C2 hoặc quyết định Release theo tỷ lệ IoU/thuộc tính của gold.
 
 ## Seat map và bộ dữ liệu
 
